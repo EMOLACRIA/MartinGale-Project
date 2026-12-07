@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cupianl0ry66d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dbigo"]
+emission_enabled = true
+emission = Color(1, 0.54244643, 0.8482253, 1)
+emission_energy_multiplier = 0.65
+
+[sub_resource type="BoxMesh" id="BoxMesh_eqo6y"]
+material = SubResource("StandardMaterial3D_dbigo")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hqin0"]
+
+[sub_resource type="Environment" id="Environment_eqo6y"]
+background_mode = 1
+background_color = Color(0.0011801826, 0, 0.11025105, 1)
+glow_enabled = true
+glow_intensity = 0.2
+fog_mode = 1
+fog_density = 1.0
+
+[node name="Node3D" type="Node3D" unique_id=1139365542]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=231066806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_eqo6y")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1995501092]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+mesh = SubResource("PlaneMesh_hqin0")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1938787426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7233305, 2.043786, 0.8183954)
+light_energy = 1.975
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1527466572]
+transform = Transform3D(0.6981893, -0.61999905, 0.35795656, 0, 0.49999997, 0.86602545, -0.7159132, -0.6046497, 0.34909463, 2.9878397, 3.1993809, 2.9621997)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=564771671]
+environment = SubResource("Environment_eqo6y")

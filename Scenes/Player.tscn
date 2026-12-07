@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bukboqcrpvfsw"]
+
+[ext_resource type="Script" uid="uid://djy3ni7hjxmqa" path="res://Scenes/player.gd" id="1_rpqav"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eqo6y"]
+albedo_color = Color(1, 0.618703, 0.44152308, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qbkls"]
+material = SubResource("StandardMaterial3D_eqo6y")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rpqav"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hqin0"]
+albedo_color = Color(0.37183675, 0.6835503, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kyqiw"]
+material = SubResource("StandardMaterial3D_hqin0")
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=2102803850]
+script = ExtResource("1_rpqav")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1951659624]
+mesh = SubResource("CapsuleMesh_qbkls")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=696851035]
+shape = SubResource("CapsuleShape3D_rpqav")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1658559406]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 0, 0.4984576, -0.49824962)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Marker3D" unique_id=373178701]
+transform = Transform3D(0.8, 0, 0, 0, 0.12, 0, 0, 0, 0.12, 0, 0, 0)
+mesh = SubResource("BoxMesh_kyqiw")
