@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ciqns8sy0vm1g" path="res://Scenes/camera_rig.gd" id="1_4xruw"]
 [ext_resource type="PackedScene" uid="uid://bukboqcrpvfsw" path="res://Scenes/Player.tscn" id="1_t33is"]
+[ext_resource type="PackedScene" uid="uid://7jqixes5es3e" path="res://Scenes/Bullet.tscn" id="2_5p0eq"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_eqo6y"]
 size = Vector2(30, 30)
@@ -14,12 +15,14 @@ albedo_color = Color(0.649355, 2.3199022e-05, 0.47889268, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_eqo6y"]
 material = SubResource("StandardMaterial3D_x5b75")
+size = Vector3(1, 4.54, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hqin0"]
 
 [sub_resource type="Environment" id="Environment_eqo6y"]
 background_mode = 1
 background_color = Color(0.23407653, 0.3438064, 0.42466146, 1)
+glow_enabled = true
 
 [node name="Node3D" type="Node3D" unique_id=1495545070]
 
@@ -160,6 +163,7 @@ environment = SubResource("Environment_eqo6y")
 [node name="CharacterBody3D" parent="." unique_id=2102803850 node_paths=PackedStringArray("camera_rig") instance=ExtResource("1_t33is")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 camera_rig = NodePath("../CameraRig")
+bullet_scene = ExtResource("2_5p0eq")
 
 [node name="CameraRig" type="Node3D" parent="." unique_id=1107302535 node_paths=PackedStringArray("target")]
 unique_name_in_owner = true

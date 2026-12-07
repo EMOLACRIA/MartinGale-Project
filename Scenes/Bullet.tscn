@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://7jqixes5es3e"]
+
+[ext_resource type="Script" uid="uid://b2cdwkuvsy1vw" path="res://Scenes/bullet.gd" id="1_vlxeq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nr8tw"]
+albedo_color = Color(0.9381915, 0.76532143, 0, 1)
+emission_enabled = true
+emission = Color(0.69310397, 0.60721225, 5.7756904e-07, 1)
+emission_energy_multiplier = 5.29
+
+[sub_resource type="BoxMesh" id="BoxMesh_eqo6y"]
+material = SubResource("StandardMaterial3D_nr8tw")
+size = Vector3(0.1, 0.1, 0.6)
+
+[node name="Node3D" type="Node3D" unique_id=167664960]
+script = ExtResource("1_vlxeq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1092173380]
+mesh = SubResource("BoxMesh_eqo6y")
