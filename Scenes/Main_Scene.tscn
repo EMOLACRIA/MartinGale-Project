@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ciqns8sy0vm1g" path="res://Scenes/camera_rig.gd" id="1_4xruw"]
 [ext_resource type="PackedScene" uid="uid://bukboqcrpvfsw" path="res://Scenes/Player.tscn" id="1_t33is"]
 [ext_resource type="PackedScene" uid="uid://7jqixes5es3e" path="res://Scenes/Bullet.tscn" id="2_5p0eq"]
+[ext_resource type="PackedScene" uid="uid://b5u5hued8hxye" path="res://Scenes/Enemy.tscn" id="4_4y1r4"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_eqo6y"]
 size = Vector2(30, 30)
@@ -18,6 +19,7 @@ material = SubResource("StandardMaterial3D_x5b75")
 size = Vector3(1, 4.54, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hqin0"]
+size = Vector3(1, 4.54, 1)
 
 [sub_resource type="Environment" id="Environment_eqo6y"]
 background_mode = 1
@@ -87,6 +89,7 @@ mesh = SubResource("BoxMesh_eqo6y")
 [node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D12" unique_id=1679885801]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D12/StaticBody3D" unique_id=1446260338]
+transform = Transform3D(0.99999833, 0, 3.2782555e-07, 0, 1, 0, -3.2782555e-07, 0, 0.99999833, 0, 0, 0)
 shape = SubResource("BoxShape3D_hqin0")
 
 [node name="MeshInstance3D13" type="MeshInstance3D" parent="." unique_id=748943702]
@@ -178,3 +181,12 @@ transform = Transform3D(1, 0, 0, 0, 0.60181504, 0.79863554, 0, -0.79863554, 0.60
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 30)
 projection = 1
 size = 21.075
+
+[node name="CharacterBody3D2" parent="." unique_id=916359247 instance=ExtResource("4_4y1r4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.4646, 0, -5.807373)
+
+[node name="CharacterBody3D3" parent="." unique_id=178126519 instance=ExtResource("4_4y1r4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0460205, 0, -11.955566)
+
+[node name="CharacterBody3D4" parent="." unique_id=412941695 instance=ExtResource("4_4y1r4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.896118, 6.1035156e-05, 7.0179443)

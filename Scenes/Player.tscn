@@ -17,7 +17,7 @@ material = SubResource("StandardMaterial3D_hqin0")
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rpqav"]
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=2102803850]
-platform_floor_layers = 4278190082
+collision_layer = 2
 script = ExtResource("1_rpqav")
 
 [node name="Visual" type="Node3D" parent="." unique_id=1889205448]
