@@ -4,15 +4,26 @@ extends CharacterBody3D
 @export var SPEED = 12.0
 @export var camera_rig: Node3D
 @export var bullet_scene: PackedScene
-
+@export var max_health = 5
 @export var fire_interval = 0.1
+@export var i_frame = 0.8
+var remaining_i_frame = 0.0
+var health
 var fire_cooldown = 0.0
 
+func _ready() -> void:
+	health = max_health
+
 func _physics_process(delta: float) -> void:
+	remaining_i_frame = maxf(remaining_i_frame - delta, 0.0)
+	var rem := int(remaining_i_frame/0.1)
+	if rem % 2 == 0:
+		$Visual.visible = true
+	else:
+		$Visual.visible = false
 	_move(delta)
 	_aim()
 	_shoot(delta)
-
 
 func _move(delta: float) -> void:
 	if not is_on_floor():
@@ -29,7 +40,6 @@ func _move(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
-
 
 func _aim() -> void:
 	var camera = get_viewport().get_camera_3d()
@@ -52,7 +62,6 @@ func _aim() -> void:
 
 	$"Visual".look_at(target, Vector3.UP)
 
-
 func _shoot(delta: float) -> void:
 	fire_cooldown -= delta
 
@@ -67,3 +76,14 @@ func _shoot(delta: float) -> void:
 	bullet.global_transform = $Visual/Muzzle.global_transform
 
 	fire_cooldown += fire_interval
+
+func _take_damage(amount):
+	if remaining_i_frame > 0.0:
+		return
+	
+	health -= amount
+	print("left health: ", health)
+	if health <= 0:
+		print("dead")
+	
+	remaining_i_frame = i_frame

@@ -13,8 +13,8 @@ func _physics_process(delta: float) -> void:
 	var hit = get_world_3d().direct_space_state.intersect_ray(query)
 	if not hit.is_empty():
 		var collider = hit["collider"]
-		if collider.has_method("take_damage"):
-			collider.take_damage(damage)
+		if collider.has_method("_take_damage"):
+			collider._take_damage(damage)
 		queue_free()
 		return
 	
